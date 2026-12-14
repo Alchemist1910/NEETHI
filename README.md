@@ -56,6 +56,7 @@ The name *Neethi* (நீதி / नीति) means **Justice** in several Ind
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 | Technology | Purpose |
 |---|---|
 | Next.js 16 (React 19) | UI framework & routing |
@@ -65,6 +66,7 @@ The name *Neethi* (நீதி / नीति) means **Justice** in several Ind
 | Firebase SDK | Auth, real-time data |
 
 ### Backend
+
 | Technology | Purpose |
 |---|---|
 | FastAPI | REST API server |
@@ -75,6 +77,7 @@ The name *Neethi* (நீதி / नीति) means **Justice** in several Ind
 | Groq API (LLaMA 3.1) | LLM inference |
 
 ### Data & Scraping
+
 | Technology | Purpose |
 |---|---|
 | `rss-parser` | Legal news RSS feeds |
@@ -102,12 +105,13 @@ User Query
 │  3. Generate answer →  Groq / LLaMA 3.1         │
 │  4. Return response →  JSON                     │
 └─────────────────────────────────────────────────┘
-```
 
 **RAG (Retrieval-Augmented Generation)** works by:
+
 1. Converting the user's legal question into a vector embedding.
 2. Querying a ChromaDB store of pre-indexed Indian legal documents.
 3. Passing the most relevant documents + question to an LLM (Groq) to generate a grounded, accurate answer.
+```
 
 ---
 
@@ -135,6 +139,7 @@ cd NEETHI-webapp
 ### 2. Frontend Setup (Next.js)
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -146,26 +151,26 @@ The frontend will be available at `http://localhost:3000`.
 ### 3. Backend Setup (FastAPI + RAG)
 
 ```bash
-cd rag
+cd backend
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
 The API will be available at `http://127.0.0.1:8000`.
 
-> **Note:** Ensure `chroma_db/` is populated with your indexed legal documents before starting the server.
+> **Note:** Ensure `backend/chroma_db/` is populated with your indexed legal documents before starting the server.
 
 ---
 
 ## 🔑 Environment Variables
 
-### Backend (`rag/.env`)
+### Backend (`backend/.env`)
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-### Frontend (`.env.local` in project root)
+### Frontend (`.env.local` in `frontend/` directory)
 
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
@@ -219,36 +224,43 @@ NEXT_PUBLIC_RAG_API_URL=http://127.0.0.1:8000
 ## 📁 Folder Structure
 
 ```
-NEETHI-webapp/
+NEETHI/
 │
-├── app/                        # Next.js App Router
-│   ├── home/                   # Home page
-│   ├── chat/                   # AI Chatbot page
-│   ├── lawyers/                # Lawyer directory
-│   ├── legal-news/             # Legal news feed
-│   ├── login/                  # Login page
-│   ├── register/               # Registration page
-│   ├── role/                   # Role selection page
-│   ├── about/                  # About page
-│   ├── api/                    # Next.js API routes
-│   ├── layout.tsx              # Root layout
-│   └── globals.css             # Global styles
+├ frontend/                 # Next.js 16 App Router (frontend application)
+│   ├── app/                # App Router directory with all pages and layout
+│   ├── components/         # Shared React components (ui primitives)
+│   ├── lib/                # Utility functions and integrations
+│   ├── public/             # Static assets (images, SVGs, favicons)
+│   ├── package.json        # Frontend dependencies
+│   ├── package-lock.json
+│   ├── next.config.ts
+│   ├── tsconfig.json
+│   └── postcss.config.mjs
 │
-├── components/                 # Shared React components
-├── lib/                        # Utility functions / Firebase config
-├── public/                     # Static assets
-├── icons/                      # SVG icons
+├ backend/                # Python RAG backend
+│   ├── main.py             # FastAPI entry point
+│   ├── rag_pipeline.py     # RAG chain (LangChain + Groq)
+│   ├── chroma_db/          # ChromaDB vector store (local persistence)
+│   ├── rag/                # RAG pipeline directory
+│   │   ├── __pycache__/
+│   │   └── chroma_db/
+│   ├── requirements.txt
+│   └── start.sh
 │
-├── rag/                        # Python RAG backend
-│   ├── main.py                 # FastAPI app entry point
-│   ├── rag_pipeline.py         # RAG chain (LangChain + Groq)
-│   ├── chroma_db/              # ChromaDB vector store (local)
-│   └── .env                    # Backend environment variables
+├ docs/                   # Architecture documentation
+│   ├── system-architecture.md
+│   └── rag-architecture.md
 │
-├── package.json
-├── next.config.ts
-├── tsconfig.json
-└── README.md
+├ package.json            # Root package.json (workspace configs)
+├ next.config.ts
+├ postcss.config.mjs
+├ tsconfig.json
+├ .gitignore
+├ README.md
+├ script.js
+├ style.css
+├ src/
+└── wrk2.code-workspace
 ```
 
 ---
@@ -279,15 +291,15 @@ NEETHI-webapp/
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contributions
 
 Contributions are welcome! Here's how to get started:
 
 1. Fork the repository
 2. Create a new branch: `git checkout -b feature/your-feature-name`
 3. Make your changes and commit: `git commit -m "feat: add your feature"`
-4. Push to your branch: `git push origin feature/your-feature-name`
-5. Open a Pull Request
+3. Push to your branch: `git push origin feature/your-feature-name`
+4. Open a Pull Request
 
 Please follow [Conventional Commits](https://www.conventionalcommits.org/) for commit messages.
 
@@ -305,7 +317,5 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 - GitHub: [@Alchemist1910](https://github.com/Alchemist1910)
 - Project: [NEETHI-webapp](https://github.com/Alchemist1910/NEETHI-webapp)
-
----
 
 <p align="center">Made with ❤️ for accessible justice in India</p>
